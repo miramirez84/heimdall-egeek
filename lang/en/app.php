@@ -56,6 +56,8 @@ return array (
   'dash.link2' => 'Pin an item to the dash',
   'dash.pinned_items' => 'Pinned Items',
   'apps.app_list' => 'Application list',
+  'apps.filter_apps' => 'Search applications',
+  'apps.no_filter_matches' => 'No matching applications',
   'backup.export_title' => 'Export',
   'backup.export_intro' => 'What do you want to export?',
   'backup.export_data' => 'Data only',
