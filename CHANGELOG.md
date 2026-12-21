@@ -1,5 +1,10 @@
 # Release Notes
 
+## Unreleased
+
+### Added
+- Added a search field above the application list to filter entries by title, URL, or tag.
+
 ## v1.4.0 (2018-02-18)
 
 ### Added
