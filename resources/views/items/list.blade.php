@@ -1,7 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-        <section class="module-container">
+        @if($enable_auth_admin_controls && $apps->isNotEmpty())
+            <div id="app-list-filter" class="searchform" style="display: none; max-width: 460px; margin-top: 30px;">
+                <div class="input-container" style="width: 100%;">
+                    <input id="app-list-search" type="search" autocomplete="off"
+                           placeholder="{{ __('app.settings.search') }}…"
+                           aria-label="{{ __('app.apps.filter_apps') }}" aria-controls="app-list">
+                </div>
+            </div>
+        @endif
+
+        <section class="module-container" @if($enable_auth_admin_controls && $apps->isNotEmpty()) style="margin-bottom: auto;" @endif>
             @if($enable_auth_admin_controls)
             <header>
                 <div class="section-title">
@@ -18,7 +28,7 @@
                 </div>
             </header>
 
-            <table class="table table-hover">
+            <table id="app-list" class="table table-hover">
                 <thead>
                     <tr>
                         <th>{{ __('app.title') }}</th>
@@ -31,7 +41,7 @@
                 <tbody>
                     @if($apps->first())
                         @foreach($apps as $app)
-                            <tr>
+                            <tr data-app-row>
                                 <td>{{ $app->title }}</td>
                                 <td><a href="{{ $app->url }}">{{ $app->link }}</a></td>
                                 <td>{{ $app->getTagList() }}</td>
@@ -43,6 +53,9 @@
                                 </td>
                             </tr>
                         @endforeach
+                        <tr id="app-list-no-matches" hidden>
+                            <td colspan="5" class="text-center" role="status">{{ __('app.apps.no_filter_matches') }}</td>
+                        </tr>
                     @else
                         <tr>
                             <td colspan="5" class="form-error text-center">
@@ -64,4 +77,42 @@
         </section>
 
 
+@endsection
+
+@section('scripts')
+    @if($enable_auth_admin_controls && $apps->isNotEmpty())
+        <script>
+            (() => {
+                const search = document.getElementById('app-list-search');
+                const noMatches = document.getElementById('app-list-no-matches');
+                const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+                const apps = Array.from(document.querySelectorAll('#app-list [data-app-row]'), (row) => ({
+                    row,
+                    text: normalize([
+                        row.cells[0].textContent,
+                        row.cells[1].textContent,
+                        row.cells[1].querySelector('a').getAttribute('href'),
+                        row.cells[2].textContent,
+                    ].join(' ')),
+                }));
+
+                function filterApps() {
+                    const terms = normalize(search.value.trim()).split(/\s+/);
+                    let hasMatches = false;
+
+                    for (const { row, text } of apps) {
+                        const matches = terms.every((term) => text.includes(term));
+                        row.hidden = !matches;
+                        hasMatches = hasMatches || matches;
+                    }
+
+                    noMatches.hidden = hasMatches;
+                }
+
+                search.addEventListener('input', filterApps);
+                filterApps();
+                document.getElementById('app-list-filter').style.removeProperty('display');
+            })();
+        </script>
+    @endif
 @endsection

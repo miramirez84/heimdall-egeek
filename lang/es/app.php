@@ -54,6 +54,8 @@ return array (
   'dash.link2' => 'Anclar un elemento en el tablero',
   'dash.pinned_items' => 'Elementos Anclados',
   'apps.app_list' => 'Listado de aplicaciones',
+  'apps.filter_apps' => 'Buscar aplicaciones',
+  'apps.no_filter_matches' => 'No se encontraron aplicaciones que coincidan',
   'backup.export_title' => 'Exportar',
   'backup.export_intro' => '¿Qué quieres exportar?',
   'backup.export_data' => 'Solo datos',
